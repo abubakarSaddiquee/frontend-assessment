@@ -14,16 +14,19 @@ export default function ProductCard({ product, index = 0 }) {
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, delay: index * 0.07, ease: [0.25, 0.46, 0.45, 0.94] }}
-      style={{ height: '100%', width: '100%' }}
+      style={{ width: '100%' }}
     >
-      <Card sx={{ height: '100%', display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden' }}>
-
-        {/* Image */}
+      <Card sx={{ width: '100%', display: 'flex', flexDirection: 'column', position: 'relative', overflow: 'hidden' }}>
         <Box
           sx={{
-            position: 'relative', overflow: 'hidden', height: { xs: 180, sm: 200, md: 220 },
+            position: 'relative',
+            overflow: 'hidden',
+            height: 220,
             background: 'linear-gradient(135deg, #F8F9FF 0%, #EEF2FF 100%)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center', p: { xs: 1.5, sm: 2 },
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            p: 2,
           }}
         >
           <motion.div
@@ -57,7 +60,7 @@ export default function ProductCard({ product, index = 0 }) {
         </Box>
 
         {/* Content */}
-        <CardContent sx={{ flex: 1, display: 'flex', flexDirection: 'column', p: 2.5, '&:last-child': { pb: 2.5 } }}>
+        <CardContent sx={{ flex: 1, display: 'flex', flexDirection: 'column', p: 2.5, overflow: 'hidden', minWidth: 0, '&:last-child': { pb: 2.5 } }}>
           <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1.5 }}>
             <Chip
               label={category}
@@ -81,6 +84,7 @@ export default function ProductCard({ product, index = 0 }) {
                 display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical',
                 overflow: 'hidden', lineHeight: 1.4, mb: 1, fontSize: '0.92rem',
                 color: 'text.primary', cursor: 'default',
+                maxWidth: '100%', wordBreak: 'break-word',
               }}
             >
               {title}

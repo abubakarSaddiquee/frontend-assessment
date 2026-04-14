@@ -1,5 +1,5 @@
 'use client';
-import { Container, Grid, Typography, Box, Pagination, Button } from '@mui/material';
+import { Container, Typography, Box, Pagination, Button } from '@mui/material';
 import { Refresh as RefreshIcon } from '@mui/icons-material';
 import { motion } from 'framer-motion';
 
@@ -48,13 +48,15 @@ export default function ProductsPage() {
 
         {/* Loading Skeletons */}
         {s.loading && (
-          <Grid container spacing={3}>
-            {Array.from({ length: 15 }).map((_, i) => (
-              <Grid key={i} size={{ xs: 12, sm: 4, md: 3 }}>
-                <LoadingCard index={i} />
-              </Grid>
+          <Box sx={{
+            display: 'grid',
+            gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)', md: 'repeat(3, 1fr)', lg: 'repeat(4, 1fr)' },
+            gap: { xs: 2, sm: 3 },
+          }}>
+            {Array.from({ length: 16 }).map((_, i) => (
+              <LoadingCard key={i} index={i} />
             ))}
-          </Grid>
+          </Box>
         )}
 
         {/* Empty State */}
