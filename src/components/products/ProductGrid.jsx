@@ -6,9 +6,9 @@ import ProductCard from './ProductCard';
 export default function ProductGrid({ products, searchKey }) {
   return (
     <AnimatePresence mode="wait">
-      <Grid container spacing={3} key={searchKey}>
+      <Grid container spacing={{ xs: 2, sm: 3, md: 4 }} key={searchKey}>
         {products.map((product, i) => (
-          <Grid key={product.id} size={{ xs: 12, sm: 4, md: 3 }}>
+          <Grid key={product.id} item xs={12} sm={6} md={4} lg={3} xl={3}>
             <ProductCard product={product} index={i} />
           </Grid>
         ))}

@@ -21,9 +21,9 @@ export default function ProductCard({ product, index = 0 }) {
         {/* Image */}
         <Box
           sx={{
-            position: 'relative', overflow: 'hidden', height: 220,
+            position: 'relative', overflow: 'hidden', height: { xs: 180, sm: 200, md: 220 },
             background: 'linear-gradient(135deg, #F8F9FF 0%, #EEF2FF 100%)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center', p: 2,
+            display: 'flex', alignItems: 'center', justifyContent: 'center', p: { xs: 1.5, sm: 2 },
           }}
         >
           <motion.div
@@ -35,7 +35,7 @@ export default function ProductCard({ product, index = 0 }) {
               component="img"
               image={image}
               alt={title}
-              sx={{ maxHeight: 180, maxWidth: '80%', objectFit: 'contain', filter: 'drop-shadow(0 8px 16px rgba(0,0,0,0.12))' }}
+              sx={{ maxHeight: { xs: 140, sm: 160, md: 180 }, maxWidth: '80%', objectFit: 'contain', filter: 'drop-shadow(0 8px 16px rgba(0,0,0,0.12))' }}
             />
           </motion.div>
 
